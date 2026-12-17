@@ -1,0 +1,8 @@
+% Model,3D Laser Heating.mph
+% Version,COMSOL 6.4.0.293
+% Date,"Dec 16 2026, 14:44"
+% Table,Table 3 - Volume Maximum 1
+% thermal_cond_mult,Time (s),Temperature (K)
+0.1,0.6000000000000001,2012.8592483565956
+1,0.6000000000000001,769.1912519651814
+10,0.6000000000000001,420.43635287062693
