@@ -1,0 +1,172 @@
+{
+  "contract_version": 1,
+  "course": {
+    "slug": "mipt-pe-math-modelling",
+    "title": "Применение расчётных пакетов для решения мультифизических задач",
+    "language": "ru",
+    "institution": "МФТИ",
+    "school": "Физтех-школа физики и исследований им. Ландау",
+    "department": "кафедра плазменной энергетики",
+    "programme": {
+      "direction": "Прикладные математика и физика",
+      "profile": "Общая и прикладная физика",
+      "qualification": "бакалавр",
+      "year": 2,
+      "semester": 4,
+      "season": "весенний"
+    },
+    "rup": {
+      "code": "40_963",
+      "author": "Е.З. Бирюлин",
+      "discussed_at_department": "2026-11-24"
+    },
+    "hours": {
+      "lectures": 0,
+      "seminars": 15,
+      "self_study": 30,
+      "total": 45,
+      "credits": 1
+    },
+    "software": {
+      "name": "COMSOL Multiphysics",
+      "reference_models_version": "6.4.0.293"
+    }
+  },
+  "acceptance": {
+    "status": "draft",
+    "revision": 1,
+    "accepted_by": null,
+    "accepted_at": null,
+    "note": "Пока статус не accepted, все задания считаются unknown независимо от поля status у задания. Принять контракт может только преподаватель."
+  },
+  "policy": {
+    "grading": "teacher_only",
+    "assistant_may_declare_task_passed": false,
+    "assistant_may_state_exam_grade": false,
+    "default_task_status": "unknown",
+    "help_ceiling": {
+      "graded": "EXAMPLE",
+      "unknown": "EXAMPLE",
+      "practice": "SOLUTION"
+    },
+    "reference_results": {
+      "disclosure": "after_student_result",
+      "allowed_when": [
+        "student_reported_own_result",
+        "student_explicitly_requested_checkpoint"
+      ],
+      "use_only_for": "finding_and_fixing_model_errors",
+      "match_means_task_passed": false,
+      "log_disclosure_in_progress": true
+    },
+    "tolerance_guidance": {
+      "status": "orientation_not_requirement",
+      "robust_quantities": "десятые доли процента",
+      "sensitive_quantities": "единицы процентов",
+      "investigate_if": "расхождение в разы или иная форма кривой"
+    },
+    "control_questions": "student_answers_first",
+    "exam_answer_keys": "reveal_after_attempt",
+    "model_settings_from_notes": "hint_and_example_only",
+    "assistant_environment": {
+      "runs_comsol": false,
+      "edits_mph_files": false,
+      "opens_course_archives": false,
+      "opens_java_sources": false,
+      "runs_make_unpack": false
+    }
+  },
+  "visibility": {
+    "model_notes": "agent_only",
+    "reference": "agent_only",
+    "answer_keys": "agent_only",
+    "practicum": "student_and_agent"
+  },
+  "assignments": [
+    {
+      "id": "m1",
+      "title": "Распад разрыва в ударной трубе (1D)",
+      "status": "unknown",
+      "syllabus_topic": 3,
+      "dimension": "1D",
+      "physics": "Compressible Euler Equations (Time Explicit)",
+      "calculation_tasks": 5,
+      "materials": {
+        "practicum": "assignments/m1/practicum.md",
+        "inputs": null,
+        "model_notes": "model-notes/m1.md",
+        "reference": "reference/m1.md"
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Лазерный нагрев металлической мишени (3D)",
+      "status": "unknown",
+      "syllabus_topic": 4,
+      "dimension": "3D (полумодель)",
+      "physics": "Heat Transfer in Solids",
+      "calculation_tasks": 3,
+      "materials": {
+        "practicum": "assignments/m2/practicum.md",
+        "inputs": "assignments/m2/inputs/",
+        "model_notes": "model-notes/m2.md",
+        "reference": "reference/m2.md"
+      }
+    },
+    {
+      "id": "m3",
+      "title": "Пьезоэлектрический датчик давления (2D осесимметричная)",
+      "status": "unknown",
+      "syllabus_topic": 5,
+      "dimension": "2D осесимметричная",
+      "physics": "Solid Mechanics + Electrostatics + Electrical Circuit (мультифизика Piezoelectric Effect)",
+      "calculation_tasks": 3,
+      "materials": {
+        "practicum": "assignments/m3/practicum.md",
+        "inputs": null,
+        "model_notes": "model-notes/m3.md",
+        "reference": "reference/m3.md"
+      }
+    },
+    {
+      "id": "m4",
+      "title": "Магнитная система токамака ИТЭР (2D осесимметричная)",
+      "status": "unknown",
+      "syllabus_topic": 6,
+      "dimension": "2D осесимметричная",
+      "physics": "Magnetic Fields",
+      "calculation_tasks": 3,
+      "materials": {
+        "practicum": "assignments/m4/practicum.md",
+        "inputs": "assignments/m4/inputs/",
+        "model_notes": "model-notes/m4.md",
+        "reference": "reference/m4.md"
+      }
+    }
+  ],
+  "exam": {
+    "type": "дифференцированный зачёт",
+    "form": "oral",
+    "questions_per_student": 2,
+    "question_bank": {
+      "file": "corpus/ev.md",
+      "range": "В1–В30",
+      "size": 30
+    },
+    "preparation_minutes": 30,
+    "max_duration": "не более одного астрономического часа",
+    "scale": "1–10",
+    "answer_without_notes": true,
+    "supporting_materials": {
+      "kv": "corpus/kv.md",
+      "prv": "corpus/prv.md"
+    }
+  },
+  "paths": {
+    "root": "courses/mipt-pe-math-modelling",
+    "syllabus": "syllabus.md",
+    "corpus": "corpus/konspekt.md",
+    "archives": "archives/",
+    "progress_from_repo_root": "progress/mipt-pe-math-modelling.md"
+  }
+}
