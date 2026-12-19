@@ -1,5 +1,5 @@
 {
-  "contract_version": 1,
+  "contract_version": 2,
   "course": {
     "slug": "mipt-pe-math-modelling",
     "title": "Применение расчётных пакетов для решения мультифизических задач",
@@ -34,7 +34,7 @@
   },
   "acceptance": {
     "status": "draft",
-    "revision": 1,
+    "revision": 2,
     "accepted_by": null,
     "accepted_at": null,
     "note": "Пока статус не accepted, все задания считаются unknown независимо от поля status у задания. Принять контракт может только преподаватель."
@@ -66,22 +66,98 @@
       "investigate_if": "расхождение в разы или иная форма кривой"
     },
     "control_questions": "student_answers_first",
-    "exam_answer_keys": "reveal_after_attempt",
-    "model_settings_from_notes": "hint_and_example_only",
+    "answer_keys": "reveal_after_attempt",
+    "model_settings": "hint_and_example_only",
+    "reference_files": {
+      "agent_may_read_for_diagnosis": true,
+      "agent_may_quote_or_retell": false,
+      "agent_may_cite_as_source_of_correct_setting": false,
+      "note": "Относится к .java, reference_values/ и models-description*.md. Ограничение текстовое, права чтения в opencode.json не закрыты."
+    },
     "assistant_environment": {
       "runs_comsol": false,
-      "edits_mph_files": false,
-      "opens_course_archives": false,
-      "opens_java_sources": false,
-      "runs_make_unpack": false
+      "edits_mph_files": false
     }
   },
-  "visibility": {
-    "model_notes": "agent_only",
-    "reference": "agent_only",
-    "answer_keys": "agent_only",
-    "practicum": "student_and_agent"
+  "guided_mode": {
+    "enabled": true,
+    "description": "Ведение по этапам: способ подачи HINT и EXAMPLE при тупике. Не SOLUTION: каждое решение и действие остаётся за студентом.",
+    "gives_solution": false,
+    "consent_required": true,
+    "applies_to_statuses": [
+      "graded",
+      "unknown",
+      "practice"
+    ],
+    "stage_scope": "one_modeling_stage",
+    "stages": [
+      "geometry",
+      "materials",
+      "physics_and_initial_conditions",
+      "mesh",
+      "study",
+      "postprocessing"
+    ],
+    "trigger": {
+      "min_distinct_signals": 2,
+      "prerequisite": {
+        "min_distinct_hints_on_stage": 2,
+        "min_examples_on_stage": 1
+      },
+      "signals": {
+        "loop": {
+          "meaning": "студент возвращается к тому же узлу, ошибке или вопросу",
+          "returns": 3,
+          "after_distinct_attempts": 2
+        },
+        "question_flood": {
+          "meaning": "серия вопросов о разных узлах без показанной попытки или результата",
+          "questions_in_a_row": 5
+        },
+        "stagnation": {
+          "meaning": "после разбора наблюдаемая величина или ошибка не изменились",
+          "rounds": 2
+        },
+        "disorientation": {
+          "meaning": "явное заявление студента о потере ориентации",
+          "statements": 1
+        }
+      },
+      "not_a_trigger": [
+        "single_signal",
+        "request_to_solve_for_student",
+        "request_to_show_reference"
+      ]
+    },
+    "exit": {
+      "after_stages_done_without_new_hints": 2,
+      "or_student_requests_return": true
+    },
+    "conduct": {
+      "one_stage_at_a_time": true,
+      "student_performs_each_step": true,
+      "full_step_list_in_advance": false,
+      "values_not_in_practicum": "student_derives_or_ask_teacher"
+    },
+    "forbidden": [
+      "quote_or_retell_reference_files",
+      "cite_reference_as_source_of_correct_setting",
+      "name_reference_values_before_student_result",
+      "declare_stage_or_task_passed"
+    ],
+    "log_in_progress": true
   },
+  "visibility": {
+    "practicum": "student_and_agent",
+    "corpus_theory": "student_and_agent",
+    "answer_keys": "agent_only_by_rule",
+    "reference_files": "agent_only_by_rule"
+  },
+  "answer_keys": [
+    "course/corpus/questions-exam.md",
+    "course/corpus/questions-review.md",
+    "course/models/models-description-short.md"
+  ],
   "assignments": [
     {
       "id": "m1",
@@ -92,10 +168,11 @@
       "physics": "Compressible Euler Equations (Time Explicit)",
       "calculation_tasks": 5,
       "materials": {
-        "practicum": "assignments/m1/practicum.md",
-        "inputs": null,
-        "model_notes": "model-notes/m1.md",
-        "reference": "reference/m1.md"
+        "practicum": "course/assignments.md",
+        "description": "course/models/models-description.md",
+        "description_section": 2,
+        "model_data": "course/models/t1_model_data/",
+        "student_inputs": null
       }
     },
     {
@@ -107,10 +184,11 @@
       "physics": "Heat Transfer in Solids",
       "calculation_tasks": 3,
       "materials": {
-        "practicum": "assignments/m2/practicum.md",
-        "inputs": "assignments/m2/inputs/",
-        "model_notes": "model-notes/m2.md",
-        "reference": "reference/m2.md"
+        "practicum": "course/assignments.md",
+        "description": "course/models/models-description.md",
+        "description_section": 3,
+        "model_data": "course/models/t2_model_data/",
+        "student_inputs": "course/models/t2_model_data/"
       }
     },
     {
@@ -122,10 +200,11 @@
       "physics": "Solid Mechanics + Electrostatics + Electrical Circuit (мультифизика Piezoelectric Effect)",
       "calculation_tasks": 3,
       "materials": {
-        "practicum": "assignments/m3/practicum.md",
-        "inputs": null,
-        "model_notes": "model-notes/m3.md",
-        "reference": "reference/m3.md"
+        "practicum": "course/assignments.md",
+        "description": "course/models/models-description.md",
+        "description_section": 4,
+        "model_data": "course/models/t3_model_data/",
+        "student_inputs": null
       }
     },
     {
@@ -137,10 +216,11 @@
       "physics": "Magnetic Fields",
       "calculation_tasks": 3,
       "materials": {
-        "practicum": "assignments/m4/practicum.md",
-        "inputs": "assignments/m4/inputs/",
-        "model_notes": "model-notes/m4.md",
-        "reference": "reference/m4.md"
+        "practicum": "course/assignments.md",
+        "description": "course/models/models-description.md",
+        "description_section": 5,
+        "model_data": "course/models/t4_model_data/",
+        "student_inputs": "course/models/t4_model_data/"
       }
     }
   ],
@@ -149,24 +229,31 @@
     "form": "oral",
     "questions_per_student": 2,
     "question_bank": {
-      "file": "corpus/ev.md",
+      "file": "course/corpus/questions-exam.md",
       "range": "В1–В30",
-      "size": 30
+      "size": 30,
+      "contains_answers": true
+    },
+    "review_questions": {
+      "file": "course/corpus/questions-review.md",
+      "range": "К1–К32",
+      "size": 32,
+      "contains_answers": true
+    },
+    "model_building_keys": {
+      "file": "course/models/models-description-short.md",
+      "range": "Б1–Б4",
+      "size": 4
     },
     "preparation_minutes": 30,
     "max_duration": "не более одного астрономического часа",
     "scale": "1–10",
-    "answer_without_notes": true,
-    "supporting_materials": {
-      "kv": "corpus/kv.md",
-      "prv": "corpus/prv.md"
-    }
+    "answer_without_notes": true
   },
   "paths": {
-    "root": "courses/mipt-pe-math-modelling",
-    "syllabus": "syllabus.md",
-    "corpus": "corpus/konspekt.md",
-    "archives": "archives/",
-    "progress_from_repo_root": "progress/mipt-pe-math-modelling.md"
+    "relative_to": "repository_root",
+    "syllabus": "course/syllabus.md",
+    "theory": "course/corpus/summary.md",
+    "progress": "progress/mipt-pe-math-modelling.md"
   }
 }
