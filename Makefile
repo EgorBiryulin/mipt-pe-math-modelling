@@ -11,13 +11,17 @@ TEMPLATE := progress/_template.md
 REQUIRED := \
   AGENTS.md opencode.json CLAUDE.md README.md LICENSE Makefile .gitignore evals.md \
   .opencode/agents/$(COURSE).md \
-  .agents/skills/breaking-down-assignments/SKILL.md \
-  .agents/skills/explaining-concepts/SKILL.md \
-  .agents/skills/checking-simulation-model/SKILL.md \
-  .agents/skills/checking-against-reference/SKILL.md \
-  .agents/skills/diagnosing-errors/SKILL.md \
-  .agents/skills/guiding-through-stages/SKILL.md \
-  .agents/skills/maintaining-course-progress/SKILL.md \
+  .agents/skills/breaking-down-assignments.md \
+  .agents/skills/explaining-concepts.md \
+  .agents/skills/checking-simulation-model.md \
+  .agents/skills/checking-against-reference.md \
+  .agents/skills/diagnosing-errors.md \
+  .agents/skills/guiding-through-stages.md \
+  .agents/skills/maintaining-course-progress.md \
+  .agents/skills/estimating-orders-of-magnitude.md \
+  .agents/skills/mesh-convergence-study.md \
+  .agents/skills/preparing-oral-exam.md \
+  .agents/skills/assessing-understanding.md \
   progress/_template.md \
   course/contract.json course/syllabus.md course/assignments.md \
   course/corpus/summary.md course/corpus/questions-review.md course/corpus/questions-exam.md \
